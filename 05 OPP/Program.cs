@@ -46,3 +46,29 @@ public class Rectangle : IRectangle
 
 #endregion
 
+#region Q2 
+public interface IAuthenticationService
+{
+    bool AuthenticateUser(string username, string password);
+    bool AuthorizeUser(string username, string role);
+}
+
+public class BasicAuthenticationService : IAuthenticationService
+{
+    private string storedUsername = "admin";
+    private string storedPassword = "1234";
+    private string storedRole = "Admin";
+
+    public bool AuthenticateUser(string username, string password)
+    {
+        return username == storedUsername && password == storedPassword;
+    }
+
+    public bool AuthorizeUser(string username, string role)
+    {
+        return username == storedUsername && role == storedRole;
+    }
+}
+
+#endregion
+
